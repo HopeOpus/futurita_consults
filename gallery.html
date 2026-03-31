@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> Gallery - Futurita Consults </title>
+    <!-- favicons Icons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicons/favicon-16x16.png" />
+    <link rel="manifest" href="assets/images/favicons/site.webmanifest" />
+    <meta name="description" content="Explore our gallery of past events and training sessions by Futurita Consults." />
+
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100;200;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/vendors/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/vendors/animate/animate.min.css" />
+    <link rel="stylesheet" href="assets/vendors/animate/custom-animate.css" />
+    <link rel="stylesheet" href="assets/vendors/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="assets/vendors/jarallax/jarallax.css" />
+    <link rel="stylesheet" href="assets/vendors/jquery-magnific-popup/jquery.magnific-popup.css" />
+    <link rel="stylesheet" href="assets/vendors/nouislider/nouislider.min.css" />
+    <link rel="stylesheet" href="assets/vendors/nouislider/nouislider.pips.css" />
+    <link rel="stylesheet" href="assets/vendors/odometer/odometer.min.css" />
+    <link rel="stylesheet" href="assets/vendors/swiper/swiper.min.css" />
+    <link rel="stylesheet" href="assets/vendors/conalz-icons/style.css">
+    <link rel="stylesheet" href="assets/vendors/tiny-slider/tiny-slider.min.css" />
+    <link rel="stylesheet" href="assets/vendors/reey-font/stylesheet.css" />
+    <link rel="stylesheet" href="assets/vendors/owl-carousel/owl.carousel.min.css" />
+    <link rel="stylesheet" href="assets/vendors/owl-carousel/owl.theme.default.min.css" />
+    <link rel="stylesheet" href="assets/vendors/bxslider/jquery.bxslider.css" />
+    <link rel="stylesheet" href="assets/vendors/bootstrap-select/css/bootstrap-select.min.css" />
+    <link rel="stylesheet" href="assets/vendors/vegas/vegas.min.css" />
+    <link rel="stylesheet" href="assets/vendors/jquery-ui/jquery-ui.css" />
+    <link rel="stylesheet" href="assets/vendors/timepicker/timePicker.css" />
+    <link rel="stylesheet" href="assets/vendors/polyglot-language-switcher/polyglot-language-switcher.css" />
+
+    <!-- template styles -->
+    <link rel="stylesheet" href="assets/css/conalz.css" />
+    <link rel="stylesheet" href="assets/css/conalz-responsive.css" />
+    
+    <!-- Gallery specific styles -->
+    <style>
+        /* Gallery specific styles */
+        .gallery-section {
+            padding: 120px 0 90px;
+            background-color: #f9f9fa;
+        }
+
+        .gallery-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-card-img {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .gallery-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-card:hover .gallery-card-img img {
+            transform: scale(1.1);
+        }
+
+        .gallery-card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.7));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .gallery-card:hover .gallery-card-overlay {
+            opacity: 1;
+        }
+
+        .gallery-card-content {
+            padding: 25px;
+            background-color: #fff;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-card-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--conalz-black);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .gallery-card-subtitle {
+            font-size: 16px;
+            color: var(--conalz-base);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .gallery-card-text {
+            color: #666;
+            line-height: 26px;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .gallery-card-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--conalz-base);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border: 2px solid var(--conalz-base);
+        }
+
+        .gallery-card-link:hover {
+            background-color: transparent;
+            color: var(--conalz-base);
+            border-color: var(--conalz-base);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-card-link i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-card-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Animation classes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-on-scroll.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gallery grid layout */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        /* Loading placeholder */
+        .gallery-placeholder {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 767px) {
+            .gallery-card-img {
+                height: 250px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="custom-cursor">
+
+    <div class="custom-cursor__cursor"></div>
+    <div class="custom-cursor__cursor-two"></div>
+
+    <div class="preloader">
+        <div class="preloader__image"></div>
+    </div>
+    <!-- /.preloader -->
+
+    <div class="page-wrapper">
+        <header class="main-header clearfix">
+            <div class="main-header__top">
+                <div class="main-header__top-inner clearfix">
+                    <div class="main-header__top-left">
+                        <ul class="list-unstyled main-header__top-address-list">
+                            <li>
+                                <div class="icon">
+                                    <span class="icon-email-1"></span>
+                                </div>
+                                <div class="text">
+                                    <p><a href="mailto:info@futuritaconsults.com.ng">info@futuritaconsults.com.ng</a></p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="icon">
+                                    <span class="icon-clock"></span>
+                                </div>
+                                <div class="text">
+                                    <p>Mon - Fri 8:00 - 6:30</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="main-header__top-right">
+                        <div class="main-header__btn-box">
+                            <a href="contact.html" class="thm-btn main-header__btn">Get Consulting</a>
+                        </div>
+                        <div class="main-header__top-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="main-menu clearfix">
+                <div class="main-menu__wrapper clearfix">
+                    <div class="main-menu__wrapper-inner clearfix">
+                        <div class="main-menu__left">
+                            <div class="main-menu__logo">
+                                <a href="index.html"><img src="assets/images/resources/logo-1.png" alt=""></a>
+                            </div>
+                            <div class="main-menu__main-menu-box">
+                                <a href="#" class="mobile-nav__toggler"><i class="fa fa-bars"></i></a>
+                                <ul class="main-menu__list">
+                                    <li>
+                                        <a href="index.html">Home</a>
+                                    </li>
+                                    <li>
+                                        <a href="services-v-1.html">Services</a>
+                                    </li>
+                                    <li>
+                                        <a href="about.html">About</a>
+                                    </li>
+                                    <li>
+                                        <a href="project-v-1.html">Project</a>
+                                    </li>
+                                    <li class="current">
+                                        <a href="gallery.html">Gallery</a>
+                                    </li>
+                                    <li>
+                                        <a href="contact.html">Contact</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="main-menu__right">
+                            <div class="main-menu__call-search">
+                                <div class="main-menu__call">
+                                    <div class="main-menu__call-icon">
+                                        <span class="icon-phone"></span>
+                                    </div>
+                                    <div class="main-menu__call-content">
+                                        <span>Phone Number</span>
+                                        <p><a href="tel:+2348122866283">+234 812 286 6283</a></p>
+                                    </div>
+                                </div>
+                                <div class="main-menu__search-box">
+                                    <p class="main-menu__search-text">Search</p>
+                                    <a href="#" class="main-menu__search search-toggler icon-search"></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <div class="stricky-header stricked-menu main-menu">
+            <div class="sticky-header__content"></div>
+        </div>
+
+        <!-- Gallery Section Start -->
+        <section class="gallery-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="section-title text-center animate-on-scroll">
+                            <span class="section-title__tagline">Our Events & Training</span>
+                            <h2 class="section-title__title"><span>Photo Gallery</span></h2>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="gallery-grid">
+                            <!-- Gallery Card 1 -->
+                            <div class="gallery-card animate-on-scroll">
+                                <div class="gallery-card-img">
+                                    <img src="assets/images/galley-thumb/image1.png" alt="Advanced Management and Leadership Program - Day 3">
+                                    <div class="gallery-card-overlay">
+                                        <div class="overlay-content">
+                                            <span class="badge bg-white text-dark px-3 py-2">View Gallery</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-card-content">
+                                    <h3 class="gallery-card-title">Advanced Management and Leadership Program</h3>
+                                    <div class="gallery-card-subtitle">Day 3 of Training</div>
+                                    <p class="gallery-card-text">Explore the highlights from Day 3 of our Advanced Management and Leadership Program for Oil and Gas Managers. Witness the engaging sessions and interactive discussions that shaped future leaders.</p>
+                                    <a href="https://yvanphotos.pixieset.com/futuritaday3oftheadvancedmanagementandleadershipprogramforoilandgasmanagers/" target="_blank" class="gallery-card-link">
+                                        View Gallery <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Gallery Card 2 -->
+                            <div class="gallery-card animate-on-scroll">
+                                <div class="gallery-card-img">
+                                    <img src="assets/images/galley-thumb/image2.png" alt="Advanced Oil and Gas Management - Day 1">
+                                    <div class="gallery-card-overlay">
+                                        <div class="overlay-content">
+                                            <span class="badge bg-white text-dark px-3 py-2">View Gallery</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-card-content">
+                                    <h3 class="gallery-card-title">Advanced Oil and Gas Management</h3>
+                                    <div class="gallery-card-subtitle">Day 1 of Training</div>
+                                    <p class="gallery-card-text">Discover the beginning of our comprehensive training program with Day 1 highlights. See how participants engaged with industry experts and began their journey toward management excellence.</p>
+                                    <a href="https://yvanphotos.pixieset.com/futuritaday1ofadvancedoilandgasmanagentandleadershipprogramforoilmanagers/" target="_blank" class="gallery-card-link">
+                                        View Gallery <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Gallery Card 3 -->
+                            <div class="gallery-card animate-on-scroll">
+                                <div class="gallery-card-img">
+                                    <img src="assets/images/galley-thumb/image3.png" alt="Advanced Management and Leadership Program - Day 2">
+                                    <div class="gallery-card-overlay">
+                                        <div class="overlay-content">
+                                            <span class="badge bg-white text-dark px-3 py-2">View Gallery</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-card-content">
+                                    <h3 class="gallery-card-title">Advanced Management and Leadership Program</h3>
+                                    <div class="gallery-card-subtitle">Day 2 of Training</div>
+                                    <p class="gallery-card-text">Experience the dynamic learning environment of Day 2, where theoretical knowledge met practical application. See the collaborative spirit and dedication of our participants.</p>
+                                    <a href="https://yvanphotos.pixieset.com/futuritaday2oftheadvancedmanagementandleadershipprogramforoilandgasmanagers/" target="_blank" class="gallery-card-link">
+                                        View Gallery <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Gallery Card 4 -->
+                            <div class="gallery-card animate-on-scroll">
+                                <div class="gallery-card-img">
+                                    <img src="assets/images/galley-thumb/image4.png" alt="Advanced Management and Leadership Program - Day 4">
+                                    <div class="gallery-card-overlay">
+                                        <div class="overlay-content">
+                                            <span class="badge bg-white text-dark px-3 py-2">View Gallery</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-card-content">
+                                    <h3 class="gallery-card-title">Advanced Management and Leadership Program</h3>
+                                    <div class="gallery-card-subtitle">Day 4 of Training</div>
+                                    <p class="gallery-card-text">Witness the culmination of knowledge and skills development on Day 4. Observe the transformation in our participants as they prepare to apply their learning in real-world scenarios.</p>
+                                    <a href="https://yvanphotos.pixieset.com/futuritaday4oftheadvancedmanagementandleadershipprogramforoilandgasmanagers/" target="_blank" class="gallery-card-link">
+                                        View Gallery <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Gallery Card 5 -->
+                            <div class="gallery-card animate-on-scroll">
+                                <div class="gallery-card-img">
+                                    <img src="assets/images/galley-thumb/image5.png" alt="Final Day Certification">
+                                    <div class="gallery-card-overlay">
+                                        <div class="overlay-content">
+                                            <span class="badge bg-white text-dark px-3 py-2">View Gallery</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-card-content">
+                                    <h3 class="gallery-card-title">Final Day Certification</h3>
+                                    <div class="gallery-card-subtitle">Advanced Management and Leadership Program</div>
+                                    <p class="gallery-card-text">Celebrate the achievement of our participants as they receive their certifications. This moment marks the successful completion of their journey toward management excellence.</p>
+                                    <a href="https://yvanphotos.pixieset.com/futuritafinaldaycertificationoftheadvancedmanagementandleadershipprogramforoilandgasmanagers/" target="_blank" class="gallery-card-link">
+                                        View Gallery <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Gallery Card 6 -->
+                            <div class="gallery-card animate-on-scroll">
+                                <div class="gallery-card-img">
+                                    <img src="assets/images/galley-thumb/image6.png" alt="Futurita Day Tour">
+                                    <div class="gallery-card-overlay">
+                                        <div class="overlay-content">
+                                            <span class="badge bg-white text-dark px-3 py-2">View Gallery</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-card-content">
+                                    <h3 class="gallery-card-title">Futurita Day Tour</h3>
+                                    <div class="gallery-card-subtitle">Corporate Engagement</div>
+                                    <p class="gallery-card-text">Explore our corporate day tour where we engage with various organizations and share our expertise. See the connections we've built and the impact we've made across different industries.</p>
+                                    <a href="https://yvanphotos12.pixieset.com/futuritadaytour/" target="_blank" class="gallery-card-link">
+                                        View Gallery <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Gallery Card 7 -->
+                            <div class="gallery-card animate-on-scroll">
+                                <div class="gallery-card-img">
+                                    <img src="assets/images/galley-thumb/image7.png" alt="Training Materials and Resources">
+                                    <div class="gallery-card-overlay">
+                                        <div class="overlay-content">
+                                            <span class="badge bg-white text-dark px-3 py-2">Download Materials</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-card-content">
+                                    <h3 class="gallery-card-title">Training Resources</h3>
+                                    <div class="gallery-card-subtitle">Additional Materials</div>
+                                    <p class="gallery-card-text">Access additional training materials and resources that complement our programs. These resources are designed to support continuous learning and professional development.</p>
+                                    <a href="https://www.swisstransfer.com/d/7e3958cb-e6b9-4f37-a56f-c2345295b15a" target="_blank" class="gallery-card-link">
+                                        Download Materials <i class="fas fa-download"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Gallery Card 8 -->
+                            <div class="gallery-card animate-on-scroll">
+                                <div class="gallery-card-img">
+                                    <img src="assets/images/galley-thumb/image8.png" alt="Advanced Management and Leadership Program - Complete Series">
+                                    <div class="gallery-card-overlay">
+                                        <div class="overlay-content">
+                                            <span class="badge bg-white text-dark px-3 py-2">Complete Series</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-card-content">
+                                    <h3 class="gallery-card-title">Complete Training Series</h3>
+                                    <div class="gallery-card-subtitle">All Events Collection</div>
+                                    <p class="gallery-card-text">View our complete collection of training events and programs. This comprehensive series showcases our commitment to excellence in management and leadership development.</p>
+                                    <a href="https://yvanphotos.pixieset.com/futuritafinaldaycertificationoftheadvancedmanagementandleadershipprogramforoilandgasmanagers/" target="_blank" class="gallery-card-link">
+                                        View Complete Series <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Gallery Section End -->
+
+        <!--Site Footer Start-->
+        <footer class="site-footer">
+            <div class="site-footer-bg" style="background-image: url(assets/images/backgrounds/site-footer-bg.jpg);">
+            </div>
+            <div class="site-footer__top">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="100ms">
+                            <div class="footer-widget__column footer-widget__about">
+                                <div class="footer-widget__about-logo-box">
+                                    <div class="footer-widget__about-logo">
+                                        <a href="#">
+                                            <img src="assets/images/resources/footer-logo-1.png" alt="">
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="footer-widget__about-content">
+                                    <p>FUTURITA CONSULTS LIMITED is a Training Consulting and Procurement Firm based in Abuja, Nigeria. Our mission is to empower organizations and individuals through innovative consulting solutions.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="300ms">
+                            <div class="footer-widget__services">
+                                <h4 class="footer-widget__tag">Services</h4>
+                                <ul class="footer-widget__services-list list-unstyled">
+                                    <li><a href="services-v-1.html">EPC Consulting</a></li>
+                                    <li><a href="services-v-1.html">Management Consulting</a></li>
+                                    <li><a href="services-v-1.html">Training Consulting</a></li>
+                                    <li><a href="services-v-1.html">Human Resource Consulting</a></li>
+                                    <li><a href="services-v-1.html">Operations Consulting</a></li>
+                                    <li><a href="services-v-1.html">Procurement</a></li>
+                                    <li><a href="services-v-1.html">Supply Chain</a></li>
+                                    <li><a href="services-v-1.html">ICT Consulting</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="400ms">
+                            <div class="footer-widget__contact">
+                                <h4 class="footer-widget__tag">Contact</h4>
+                                <ul class="footer-widget__contact-box list-unstyled">
+                                    <li>
+                                        <div class="icon">
+                                            <i class="icon-email-1"></i>
+                                        </div>
+                                        <div class="text">
+                                            <p><a href="mailto:info@futuritaconsults.com.ng">info@futuritaconsults.com.ng</a></p>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="icon">
+                                            <i class="icon-email-1"></i>
+                                        </div>
+                                        <div class="text">
+                                            <p><a href="mailto:futuritaconsults@gmail.com">futuritaconsults@gmail.com</a></p>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="icon">
+                                            <i class="icon-phone"></i>
+                                        </div>
+                                        <div class="text">
+                                            <p><a href="tel:+2348122866283">+234 812 286 6283</a></p>
+                                            </div>
+                                    </li>
+                                    <li>
+                                        <div class="icon">
+                                            <i class="icon-location"></i>
+                                        </div>
+                                        <div class="text">
+                                            <p>No 38, 41 Crescent, 4th Avenue, Gwarinpa, Abuja FCT.</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                                <ul class="footer-widget__social-box list-unstyled">
+                                    <li>
+                                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    </li>
+                                    <li>
+                                        <a href="#"><i class="fab fa-twitter"></i></a>
+                                    </li>
+                                    <li>
+                                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="site-footer__bottom">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="site-footer__bottom-inner">
+                                <div class="site-footer__bottom-text">
+                                    <p>Copyright © 2025 FUTURITA CONSULTS LIMITED. All Rights Reserved.</p>
+                                </div>
+                                <ul class="site-footer__bottom-text-two list-unstyled">
+                                    <li>
+                                        <a href="about.html">Terms of Use</a>
+                                    </li>
+                                    <li>
+                                        <a href="about.html">Privacy Policy</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!--Site Footer End-->
+
+    </div><!-- /.page-wrapper -->
+
+    <div class="mobile-nav__wrapper">
+        <div class="mobile-nav__overlay mobile-nav__toggler"></div>
+        <div class="mobile-nav__content">
+            <span class="mobile-nav__close mobile-nav__toggler"><i class="fa fa-times"></i></span>
+
+            <div class="logo-box">
+                <a href="index.html" aria-label="logo image"><img src="assets/images/resources/footer-logo-1.png"
+                        width="143" alt="" /></a>
+            </div>
+            <div class="mobile-nav__container"></div>
+
+            <ul class="mobile-nav__contact list-unstyled">
+                <li>
+                    <i class="fa fa-envelope"></i>
+                    <a href="mailto:info@futuritaconsults.com.ng">info@futuritaconsults.com.ng</a>
+                </li>
+                <li>
+                    <i class="fa fa-phone-alt"></i>
+                    <a href="tel:+2348122866283">+234 812 286 6283</a>
+                </li>
+            </ul>
+            <div class="mobile-nav__top">
+                <div class="mobile-nav__social">
+                    <a href="#" class="fab fa-twitter"></a>
+                    <a href="#" class="fab fa-facebook-square"></a>
+                    <a href="#" class="fab fa-pinterest-p"></a>
+                    <a href="#" class="fab fa-instagram"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-popup">
+        <div class="search-popup__overlay search-toggler"></div>
+        <div class="search-popup__content">
+            <form action="#">
+                <label for="search" class="sr-only">search here</label>
+                <input type="text" id="search" placeholder="Search Here..." />
+                <button type="submit" aria-label="search submit" class="thm-btn">
+                    <i class="icon-search"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <a href="#" data-target="html" class="scroll-to-target scroll-to-top"><i class="fa fa-angle-up"></i></a>
+
+    <script src="assets/vendors/jquery/jquery-3.6.0.min.js"></script>
+    <script src="assets/vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendors/jarallax/jarallax.min.js"></script>
+    <script src="assets/vendors/jquery-ajaxchimp/jquery.ajaxchimp.min.js"></script>
+    <script src="assets/vendors/jquery-appear/jquery.appear.min.js"></script>
+    <script src="assets/vendors/jquery-circle-progress/jquery.circle-progress.min.js"></script>
+    <script src="assets/vendors/jquery-magnific-popup/jquery.magnific-popup.min.js"></script>
+    <script src="assets/vendors/jquery-validate/jquery.validate.min.js"></script>
+    <script src="assets/vendors/nouislider/nouislider.min.js"></script>
+    <script src="assets/vendors/odometer/odometer.min.js"></script>
+    <script src="assets/vendors/swiper/swiper.min.js"></script>
+    <script src="assets/vendors/tiny-slider/tiny-slider.min.js"></script>
+    <script src="assets/vendors/wnumb/wNumb.min.js"></script>
+    <script src="assets/vendors/wow/wow.js"></script>
+    <script src="assets/vendors/isotope/isotope.js"></script>
+    <script src="assets/vendors/countdown/countdown.min.js"></script>
+    <script src="assets/vendors/owl-carousel/owl.carousel.min.js"></script>
+    <script src="assets/vendors/bxslider/jquery.bxslider.min.js"></script>
+    <script src="assets/vendors/bootstrap-select/js/bootstrap-select.min.js"></script>
+    <script src="assets/vendors/vegas/vegas.min.js"></script>
+    <script src="assets/vendors/jquery-ui/jquery-ui.js"></script>
+    <script src="assets/vendors/timepicker/timePicker.js"></script>
+    <script src="assets/vendors/circleType/jquery.circleType.js"></script>
+    <script src="assets/vendors/circleType/jquery.lettering.min.js"></script>
+    <script src="assets/vendors/polyglot-language-switcher/jquery.polyglot.language.switcher.js"></script>
+
+    <!-- template js -->
+    <script src="assets/js/conalz.js"></script>
+
+    <!-- Gallery specific JavaScript -->
+    <script>
+        $(document).ready(function() {
+            // Intersection Observer for scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-in');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all elements with the animate-on-scroll class
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Add hover effects for gallery cards
+            $('.gallery-card').hover(
+                function() {
+                    $(this).find('.gallery-card-img img').css('transform', 'scale(1.1)');
+                },
+                function() {
+                    $(this).find('.gallery-card-img img').css('transform', 'scale(1)');
+                }
+            );
+
+            // Add click handler for gallery cards
+            $('.gallery-card-link').click(function(e) {
+                // The link will naturally open in a new tab due to target="_blank"
+                // Add a small delay for visual feedback
+                $(this).css('transform', 'scale(0.95)');
+                setTimeout(() => {
+                    $(this).css('transform', 'scale(1)');
+                }, 150);
+            });
+        });
+    </script>
+</body>
+
+</html>
