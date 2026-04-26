@@ -5662,6 +5662,7 @@ ul {
   position: relative;
   display: block;
   overflow: hidden;
+  aspect-ratio: 1 / 1.15;
 }
 
 .team-one__img:before {
@@ -5687,6 +5688,9 @@ ul {
 
 .team-one__img img {
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
   -webkit-transition: all 500ms ease;
   transition: all 500ms ease;
 }

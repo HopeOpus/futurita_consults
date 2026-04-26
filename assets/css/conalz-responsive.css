@@ -1514,6 +1514,15 @@
         width: 100%;
         max-width: 370px;
     }
+
+    .team-one__img {
+        aspect-ratio: 1 / 1.2;
+    }
+
+    .team-one__content {
+        right: 24px;
+        transform: scaleY(1.0);
+    }
 }
 
 @media only screen and (min-width: 768px) {
